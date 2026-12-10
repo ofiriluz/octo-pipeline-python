@@ -133,6 +133,27 @@ conan:
 
 For each backend you will define a set of parameters that may or may not be used
 
+### Conan 2
+
+The `conan2` backend builds with Conan 2 and supports the consume, build, unittests, package and deploy actions. It doesn't import Conan: it runs the `conan` executable set in `OCTO_CONAN2_EXECUTABLE` (a Conan 2 virtualenv), so it can be installed next to the `conan` (Conan 1) backend, which needs `conan<2` in octo's own environment.
+
+```yaml
+conan2:
+  config: https://github.com/<org>/<conan-config>.git  # installed into the Conan home with `conan config install`
+  config_ref: v1.0.0                                    # branch or tag of config
+  profile: linux                                        # host and build profile
+  configurations:
+    - debug
+    - relwithdebinfo
+  deploy: my-remote                                     # remote the deploy action uploads to
+  jobs: 4                                               # tools.build:jobs, OVERRIDE_CONAN_CPU_COUNT overrides it
+```
+
+- The Conan home is `<working dir>/conan2/.conan2`. Without `config`, a default profile is detected. A `conancenter` remote fails the action, so the config should replace the remotes.
+- The package is `<name>/<version>+<build number>@<user>/<branch>`, the same as the `conan` backend, with the branch lowercased and `/` replaced by `_` (Conan 2 rejects both).
+- consume writes `conan.lock` into `<working dir>/conan/<name>/<configuration>`; build, unittests and package use it, so they all build against the same dependencies.
+- build passes `tools.build:skip_test=True`; unittests runs the same `conan build` with tests enabled.
+
 If a specific action settings need to apply, or settings for a platform, this can be done as follows:
 ```yaml
 golang:

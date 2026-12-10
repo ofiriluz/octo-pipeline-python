@@ -23,6 +23,9 @@
         "exclude": ["conan"],
         "tags": ["cpp"]
     },
+    "conan2": {
+        "tags": ["cpp"]
+    },
     "cppcheck": {
         "tags": ["cpp"]
     },
