@@ -3,11 +3,11 @@ import os
 import re
 import shutil
 import subprocess
-from typing import Dict, List, Optional
+from typing import Dict, Final, List, Optional
 
 from octo_pipeline_python.utils.logger import logger
 
-CONAN2_EXECUTABLE_ENV = "OCTO_CONAN2_EXECUTABLE"
+CONAN2_EXECUTABLE_ENV: Final[str] = "OCTO_CONAN2_EXECUTABLE"
 
 
 class Conan2Error(Exception):

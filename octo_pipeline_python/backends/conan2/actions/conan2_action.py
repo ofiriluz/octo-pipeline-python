@@ -1,6 +1,6 @@
 import os
 from abc import abstractmethod
-from typing import List, Optional
+from typing import Final, List, Optional
 
 from octo_pipeline_python.actions.action import Action
 from octo_pipeline_python.actions.action_result import (ActionResult,
@@ -13,7 +13,7 @@ from octo_pipeline_python.pipeline.pipeline_context import PipelineContext
 from octo_pipeline_python.utils.logger import logger
 from octo_pipeline_python.workspace.workspace_context import WorkspaceContext
 
-LOCKFILE = "conan.lock"
+LOCKFILE: Final[str] = "conan.lock"
 
 
 class Conan2Action(Action):

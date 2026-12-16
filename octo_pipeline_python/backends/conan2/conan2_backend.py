@@ -1,7 +1,7 @@
 import os
 import shutil
 from threading import RLock
-from typing import List, Optional
+from typing import Final, List, Optional
 
 from overrides import overrides
 
@@ -25,7 +25,7 @@ from octo_pipeline_python.pipeline.pipeline_context import PipelineContext
 from octo_pipeline_python.utils.logger import logger
 from octo_pipeline_python.workspace.workspace_context import WorkspaceContext
 
-TAG = "conan2"
+TAG: Final[str] = "conan2"
 
 
 class Conan2Backend(Backend):

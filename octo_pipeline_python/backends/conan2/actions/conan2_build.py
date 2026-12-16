@@ -8,8 +8,10 @@ from octo_pipeline_python.pipeline.pipeline_context import PipelineContext
 
 
 class Conan2Build(Conan2Action):
-    # Recipes call cmake.test() in build(); tests run in the unittests step instead
-    skip_test = True
+    @property
+    def skip_test(self) -> bool:
+        # Recipes call cmake.test() in build(); tests run in the unittests step instead
+        return True
 
     def run_configuration(self, conan_args: Conan2Model, conan_home: str, backends_context: BackendsContext,
                           pipeline_context: PipelineContext, configuration: str) -> None:
@@ -24,8 +26,10 @@ class Conan2Build(Conan2Action):
 
 
 class Conan2UnitTests(Conan2Build):
-    # The same conan build: CMake only rebuilds what changed, then build() runs the tests
-    skip_test = False
+    @property
+    def skip_test(self) -> bool:
+        # The same conan build: CMake only rebuilds what changed, then build() runs the tests
+        return False
 
     @property
     def action_type(self) -> ActionType:

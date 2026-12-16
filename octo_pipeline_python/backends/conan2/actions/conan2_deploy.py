@@ -1,20 +1,31 @@
 from typing import Optional
 
+from octo_pipeline_python.actions.action import Action
 from octo_pipeline_python.actions.action_result import (ActionResult,
                                                         ActionResultCode)
 from octo_pipeline_python.actions.action_type import ActionType
 from octo_pipeline_python.backends.backend import Backend
 from octo_pipeline_python.backends.backends_context import BackendsContext
 from octo_pipeline_python.backends.conan2 import conan2_cli
-from octo_pipeline_python.backends.conan2.actions.conan2_action import \
-    Conan2Action
 from octo_pipeline_python.backends.conan2.models import Conan2Model
 from octo_pipeline_python.pipeline.pipeline_context import PipelineContext
 from octo_pipeline_python.utils.logger import logger
 from octo_pipeline_python.workspace.workspace_context import WorkspaceContext
 
 
-class Conan2Deploy(Conan2Action):
+class Conan2Deploy(Action):
+    """
+    One upload of the reference sends the packages of every configuration, so unlike the other conan2 actions this
+    doesn't run per configuration
+    """
+
+    def prepare(self, backend: Backend,
+                backends_context: BackendsContext,
+                pipeline_context: PipelineContext,
+                workspace_context: WorkspaceContext,
+                action_name: Optional[str]) -> bool:
+        return True
+
     def execute(self, backend: Backend,
                 backends_context: BackendsContext,
                 pipeline_context: PipelineContext,
@@ -42,8 +53,11 @@ class Conan2Deploy(Conan2Action):
             return ActionResult(action_type=self.action_type, result=[str(e)], result_code=ActionResultCode.FAILURE)
         return ActionResult(action_type=self.action_type, result=[], result_code=ActionResultCode.SUCCESS)
 
-    def run_configuration(self, conan_args: Conan2Model, conan_home: str, backends_context: BackendsContext,
-                          pipeline_context: PipelineContext, configuration: str) -> None:
+    def cleanup(self, backend: Backend,
+                backends_context: BackendsContext,
+                pipeline_context: PipelineContext,
+                workspace_context: WorkspaceContext,
+                action_name: Optional[str]) -> None:
         pass
 
     @property
